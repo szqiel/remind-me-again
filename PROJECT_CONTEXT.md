@@ -139,7 +139,11 @@ To keep the overlay hyper-minimal, **action buttons are hidden by default** duri
 * **Hybrid Real-Time 3D `.glb` Engine (`SceneView / Google Filament`):**
   * Rendered in real-time 3D using **SceneView / Google Filament** (`PerspectiveCamera` with transparent skybox for overlays and in-app headers).
   * **Asset Pipeline (`assets/mascot/models/01_ucup.glb` … `08_banaspati.glb`):**
-    1. Generated locally via a Python/Blender PBR `.glb` generator script producing ribbed-knit normal maps, clearcoat obsidian glass visors, exact `01`–`08` horn/spike geometry, and **separate rigged emissive LED eye nodes** (enabling real-time 3D blinking, squinting, eye-tracking, and red panic glow).
+    1. **Real-yarn knit, baked for phone (`scripts/dawgs/`, Blender 5.3 headless):**
+       * Every Dawg is knitted stitch by stitch from twisted-yarn geometry plus wool fuzz, with proportions, horns and spikes solved from the front and 3/4 views of the reference sheets. This full-quality model is the visual master.
+       * The phone `.glb` is a light displaced mesh carrying the baked yarn, individual fibres, crease shading and soft overhead shadow, plus fuzz cards on the outline. One plain wool material: **no specular, sheen or occlusion extensions** (they doubled GPU cost and greyed the wool).
+       * Lighting comes from one shared light set for all Dawgs: `studio_ibl.ktx` (visor window reflections) + `studio_light.json` (soft wool light). **No real-time light or shadow map is needed.**
+       * The visor is an opaque glossy black dome with the LED eyes sitting just proud of it. `eye_gaze` is **rotated** to look around; `eye_*` / `eye_halo_*` are scaled in Y to blink. Full node contract: `assets/mascot/models/README.md`.
     2. Fully modular so any `.glb` slot can be overwritten anytime with custom sculpted meshes from Blender, Meshy, Tripo3D, or Rodin.
     3. *(Home Widget Note: Since Android `AppWidget` `RemoteViews` do not allow live Vulkan/OpenGL surfaces, the Home Screen Widget displays crisp rendered PNG/WebP snapshots of Today's Shift Dawg matching the 3D models).*
 
